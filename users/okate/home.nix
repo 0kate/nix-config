@@ -79,6 +79,7 @@ in
 
       blesh
       devbox
+      distrobox
       gnome-extensions-cli
       nil
       nixpkgs-fmt
