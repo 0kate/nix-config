@@ -304,7 +304,7 @@ in
       "org/gnome/mutter" = {
         attach-modal-dialogs = false;
         edge-tiling = false;
-        workspaces-only-on-primary = false;
+        workspaces-only-on-primary = true;
       };
       "org/gnome/shell/extensions/vitals" = {
         alphabetize = true;
