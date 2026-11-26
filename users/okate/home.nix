@@ -282,7 +282,6 @@ in
           "com.google.Chrome.desktop"
           "com.slack.Slack.desktop"
           "ghostty.desktop"
-          "org.gnome.World.Iotas.desktop"
         ];
       };
       "org/gnome/shell/extensions/paperwm" = {
