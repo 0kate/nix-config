@@ -3,6 +3,9 @@
 #   ~/src/<repo>/                         origin checkout (base branch)
 #   ~/src/.envrc.common                   variables shared by every repo
 #   ~/src/.envrc.<repo>                   variables specific to <repo>
+#   ~/src/<repo>/.envrc                   tool activation + source_up_if_exists
+#                                         .envrc.common / .envrc.<repo>; copied
+#                                         into each new worktree
 #   ~/src/workspaces/<slug>/              one directory per purpose
 #   ~/src/workspaces/<slug>/<repo>/       git worktree of <repo> on <branch>
 #
@@ -73,8 +76,15 @@ setup_direnv() {
   local origin=$1 dest=$2 repo=$3 f rel p list
   local allow=()
 
+  # The origin's .envrc carries the repo-local tool activation (devbox, devenv,
+  # ...), which has to run inside the worktree: source_up evaluates
+  # ~/src/.envrc.* from ~/src, so those files only hold variables.
   if [ ! -e "$dest/.envrc" ]; then
-    printf 'source_up .envrc.%s\n' "$repo" > "$dest/.envrc"
+    if [ -f "$origin/.envrc" ]; then
+      cp -a "$origin/.envrc" "$dest/.envrc"
+    else
+      printf 'source_up_if_exists .envrc.common\nsource_up_if_exists .envrc.%s\n' "$repo" > "$dest/.envrc"
+    fi
     allow+=("$dest/.envrc")
   fi
 
