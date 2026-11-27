@@ -184,7 +184,7 @@ in
             source ~/.bash_aliases
           fi
         '')
-        # ble-attach must run after all other integrations (starship, zoxide, direnv, etc.)
+        # ble-attach must run after all other integrations (starship, direnv, etc.)
         # so that ble.sh can properly integrate with their PROMPT_COMMAND hooks
         (lib.mkOrder 9999 ''[[ ! $BLE_VERSION- ]] || ble-attach'')
       ];
@@ -221,12 +221,6 @@ in
     fzf = {
       enable = true;
       enableBashIntegration = true;
-    };
-
-    zoxide = {
-      enable = true;
-      enableBashIntegration = true;
-      options = [ "--cmd cd" ];
     };
 
     git = {
