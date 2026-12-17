@@ -318,6 +318,14 @@ in
       "org/gnome/shell/extensions/workspace-indicator" = {
         embed-previews = false;
       };
+      # device-list / airpods-list are runtime state (paired devices,
+      # connection times), so only the preferences are declared here.
+      "org/gnome/shell/extensions/Bluetooth-Battery-Meter" = {
+        circle-widget-custom-colors = [ "#ff7800" "#ff7800" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" ];
+        level-indicator-custom-colors = [ "#ff7800" "#ff7800" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" ];
+        enable-airpods-device = true;
+        swap-icon-text = false;
+      };
       "org/gnome/builder/editor" = {
         style-scheme-name = "Adwaita-dark";
         keybindings = "vim";
