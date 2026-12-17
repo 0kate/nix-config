@@ -304,7 +304,7 @@ in
       "org/gnome/shell/extensions/vitals" = {
         alphabetize = true;
         fixed-widths = true;
-        hot-sensors = [ "_memory_usage_" "_processor_usage_" "__network-tx_max__" "__network-rx_max__" ];
+        hot-sensors = [ "_memory_usage_" "_processor_usage_" ];
         icon-style = 1;
         menu-centered = true;
         show-battery = true;
