@@ -7,7 +7,6 @@ let
     "clipboard-indicator@tudmotu.com"
     "dash-to-dock@micxgx.gmail.com"
     "kimpanel@kde.org"
-    "paperwm@paperwm.github.com"
     "Vitals@CoreCoding.com"
     "workspace-indicator@gnome-shell-extensions.gcampax.github.com"
   ];
