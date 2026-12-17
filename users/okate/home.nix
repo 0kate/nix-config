@@ -7,6 +7,7 @@ let
     "clipboard-indicator@tudmotu.com"
     "dash-to-dock@micxgx.gmail.com"
     "kimpanel@kde.org"
+    "top-bar-organizer-plus@shibasishpaul.github.com"
     "Vitals@CoreCoding.com"
     "workspace-indicator@gnome-shell-extensions.gcampax.github.com"
   ];
@@ -324,6 +325,14 @@ in
         level-indicator-custom-colors = [ "#ff7800" "#ff7800" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" "#15c931" ];
         enable-airpods-device = true;
         swap-icon-text = false;
+      };
+      # item-creators is a registry the extension fills in by itself, so only
+      # the layout is declared here.
+      "org/gnome/shell/extensions/top-bar-organizer-plus" = {
+        left-box-order = [ "activities" "workspace-indicator" "vitalsMenu" ];
+        center-box-order = [ "dateMenu" ];
+        right-box-order = [ "claude-usage@dvdstelt.github.io" "kimpanel" "screenRecording" "clipboardIndicator" "screenSharing" "dwellClick" "a11y" "keyboard" "quickSettings" ];
+        hide = [ "activities" ];
       };
       "org/gnome/builder/editor" = {
         style-scheme-name = "Adwaita-dark";
