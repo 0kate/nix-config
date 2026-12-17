@@ -3,6 +3,7 @@ let
   # GNOME extensions
   enabledGnomeExtensions = [
     "Bluetooth-Battery-Meter@maniacx.github.com"
+    "claude-usage@dvdstelt.github.io"
     "clipboard-indicator@tudmotu.com"
     "dash-to-dock@micxgx.gmail.com"
     "kimpanel@kde.org"
@@ -308,6 +309,10 @@ in
         show-battery = true;
         show-gpu = true;
         use-higher-precision = false;
+      };
+      "org/gnome/shell/extensions/claude-usage" = {
+        profiles = ''[{"id":"pmvq03bh41","label":"Claude","configDir":"/home/okate/.claude"}]'';
+        profiles-initialized = true;
       };
       "org/gnome/builder/editor" = {
         style-scheme-name = "Adwaita-dark";
