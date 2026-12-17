@@ -9,6 +9,7 @@ let
     "kimpanel@kde.org"
     "paperwm@paperwm.github.com"
     "Vitals@CoreCoding.com"
+    "workspace-indicator@gnome-shell-extensions.gcampax.github.com"
   ];
 
   # starship
@@ -313,6 +314,9 @@ in
       "org/gnome/shell/extensions/claude-usage" = {
         profiles = ''[{"id":"pmvq03bh41","label":"Claude","configDir":"/home/okate/.claude"}]'';
         profiles-initialized = true;
+      };
+      "org/gnome/shell/extensions/workspace-indicator" = {
+        embed-previews = false;
       };
       "org/gnome/builder/editor" = {
         style-scheme-name = "Adwaita-dark";
