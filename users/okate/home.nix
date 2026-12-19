@@ -91,7 +91,7 @@ in
 
     activation = {
       installGnomeExtensions = config.lib.dag.entryAfter [ "writeBoundary" "installPackages" ] ''
-        export PATH=${lib.makeBinPath [ pkgs.gnome-extensions-cli ]}$PATH
+        export PATH=${lib.makeBinPath [ pkgs.gnome-extensions-cli ]}:$PATH
 
         ${lib.concatMapStringsSep "\n" (uuid: ''
           if [ ! -d "$HOME/.local/share/gnome-shell/extensions/${uuid}" ]; then
